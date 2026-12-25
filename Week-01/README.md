@@ -84,6 +84,49 @@ the turtle according to the received commands.
 | Message Type | geometry_msgs/msg/Twist |
 
 ### 3.6 Results
+<img width="786" height="533" alt="Screenshot from 2026-12-25 16-42-49" src="https://github.com/user-attachments/assets/b74b462d-6140-45d4-a7c2-23ed419f1501" />
+
+**Figure 1: Ubuntu and ROS 2 version verification**
+
+- Operating System: Ubuntu 22.04.5 LTS
+- Codename: Jammy
+- ROS 2 Distribution: Humble Hawksbill
+
+<img width="1470" height="1582" alt="Screenshot from 2026-12-25 16-58-58" src="https://github.com/user-attachments/assets/eed18c71-1c8c-4ea9-8dbc-f332418a731f" />
+
+**Figure 2: Turtlesim demonstration and ROS 2 node verification**
+
+The turtle was successfully controlled using the keyboard
+arrow keys. The `ros2 node list` command confirmed that
+both `/teleop_turtle` and `/turtlesim` nodes were running.
+
+A warning message was displayed when the turtle reached
+the boundary of the simulation environment.
+
+### 3.7 Topic Monitoring and Analysis
+
+<img width="1470" height="1582" alt="image" src="https://github.com/user-attachments/assets/0102255b-1da5-487a-b3b5-c44db90d07f6" />
+
+The following command was executed to monitor the velocity
+commands published by the keyboard control node.
+
+`ros2 topic echo /turtle1/cmd_vel`
+
+**Figure 3: Real-time monitoring of velocity commands**
+
+The linear and angular velocity values were observed
+when different arrow keys were pressed.
+
+| Key | Linear.x | Angular.z | Movement |
+|-----|----------|-----------|----------|
+| Up | 2.0 | 0.0 | Forward |
+| Down | -2.0 | 0.0 | Backward |
+| Left | 0.0 | 2.0 | Turn left |
+| Right | 0.0 | -2.0 | Turn right |
+
+This experiment demonstrated how velocity commands are
+transmitted between ROS 2 nodes through a topic.
+
 
 ## 4. Workspace and Package Creation
 ### 4.1 ROS 2 Workspace
