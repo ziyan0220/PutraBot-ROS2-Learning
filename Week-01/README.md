@@ -441,4 +441,22 @@ terminal commands, package configuration, troubleshooting
 and GitHub documentation. These activities provided
 a foundation for further learning in robotics development.
 
+## 9.0 Additional Exploration - GG Bond Drawing
+
+Terminal 1:
+
+```bash
+ros2 run turtlesim turtlesim_node
+```
+
+Terminal 2:
+
+```bash
+cd ~/Downloads
+python3 pig.py
+```
+<img width="749" height="1562" alt="image" src="https://github.com/user-attachments/assets/245cfbce-1dd0-410f-9695-911fe899be3a" />
+
+**Figure 9: Automated GG Bond drawing using ROS 2 Turtlesim**
+
 
