@@ -160,6 +160,8 @@ A String message containing a sequential number is
 generated and published to the `/chatter` topic.
 The published message is also displayed in the terminal.
 
+<img width="786" height="533" alt="image" src="https://github.com/user-attachments/assets/9c2e9b17-e08e-4963-9987-076627cf4e00" />
+
 **Figure 2: Periodic message publishing at 1 Hz**
 
 ## 5. Subscriber Node Implementation
@@ -267,14 +269,122 @@ ros2 run week2_pubsub subscriber
 
 ### 7.3 Publisher and Subscriber Logs
 
+<img width="744" height="1498" alt="image" src="https://github.com/user-attachments/assets/947d4579-88b1-4322-a860-096e97697ead" />
+
+**Figure 3: Publisher and subscriber execution logs**
+
+The publisher periodically sends numbered messages
+through the `/chatter` topic at one-second intervals.
+The subscriber displays the received messages in
+another terminal.
+
+
 ### 7.4 Topic List
 
+The following command was used to identify available
+topics in the ROS 2 environment.
+
+```bash
+ros2 topic list
+```
+<img width="786" height="533" alt="image" src="https://github.com/user-attachments/assets/0991bce1-dc76-4dcc-bc17-10dcf5ea7cfd" />
+
+**Figure 4: List of available ROS 2 topics**
+
+| Topic | Function |
+|-------|----------|
+| /chatter | Transmits messages between the publisher and subscriber. |
+| /parameter_events | Reports changes in ROS 2 parameters. |
+| /rosout | Collects ROS 2 log messages. |
+
 ### 7.5 Topic Echo
+The following command was used to subscribe to the topic
+and display incoming messages in real time.
+
+```bash
+ros2 topic echo /chatter
+```
+The following command was used to subscribe to the topic
+and display incoming messages in real time.
+
+
+<img width="786" height="533" alt="image" src="https://github.com/user-attachments/assets/b9f8519b-174a-43f4-9732-d9965836b44d" />
+
+**Figure 5: ROS 2 topic list and real-time message monitoring**
+
+The terminal successfully displayed consecutive messages
+from "Hello World 1234" to "Hello World 1242", confirming
+that messages were being published through the `/chatter`
+topic.
 
 ### 7.6 Topic Information and Frequency
 
+The following commands were executed to verify the
+topic information and message reception frequency.
+
+```bash
+ros2 topic info /chatter
+ros2 topic hz /chatter
+```
+<img width="745" height="998" alt="image" src="https://github.com/user-attachments/assets/5e25892a-d128-4ee1-a8b3-85fa6a8c727b" />
+
+**Figure 6: Topic information and message reception frequency**
+
+| Parameter | Result |
+|-----------|--------|
+| Message Type | std_msgs/msg/String |
+| Publisher Count | 1 |
+| Subscription Count | 1 |
+| Average Frequency | 1.000 Hz |
+| Minimum Interval | 0.999 s |
+| Maximum Interval | 1.001 s |
+
+The measured frequency was consistent with the configured
+timer interval of one second. The small variation in
+message intervals indicated stable periodic communication.
+
 ## 8. Topic Discussion Question
 
+**Question: If the Publisher starts first, can a Subscriber
+that joins later receive messages published before it
+started? Why or why not?**
+
+No. Under the default ROS 2 Quality of Service (QoS)
+settings, the durability policy is Volatile. Therefore,
+previously published messages are not delivered to
+late-joining subscribers.
+
+As shown in Figure 3, the subscriber received its first
+message at "Hello World 271". Messages 1 to 270 were
+not received because the subscriber had not yet established
+communication with the publisher.
+
+However, if both the publisher and subscriber are configured
+with Transient Local durability, a late-joining subscriber
+can receive historical messages retained by the publisher.
+
+## 9. Problems Encountered and Solutions
 ## 9. Problems Encountered and Solutions
 
+| Problem | Cause | Solution |
+|---------|-------|----------|
+| ModuleNotFoundError | The subscriber file was incorrectly named subsrciber_node.py. | Renamed the file to subscriber_node.py and rebuilt the package. |
+| Syntax error in setup.py | A closing parenthesis was missing. | Added the missing parenthesis and saved the file. |
+| Command not found | A space was missing between ros2 and topic. | Corrected the command to ros2 topic hz /chatter. |
+
 ## 10. Conclusion
+
+In this activity, topic-based communication was successfully
+implemented using ROS 2 and Python. A publisher node was
+developed to transmit messages at a frequency of 1 Hz,
+while a subscriber node received and displayed the messages.
+
+ROS 2 command-line tools were used to verify the topic,
+message type and reception frequency. The experiment also
+demonstrated that previously published messages were not
+received by a late-joining subscriber under the default
+volatile durability policy.
+
+Overall, this activity improved my understanding of
+publishers, subscribers, timers, callback functions
+and QoS in ROS 2.
