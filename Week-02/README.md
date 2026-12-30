@@ -364,7 +364,6 @@ with Transient Local durability, a late-joining subscriber
 can receive historical messages retained by the publisher.
 
 ## 9. Problems Encountered and Solutions
-## 9. Problems Encountered and Solutions
 
 | Problem | Cause | Solution |
 |---------|-------|----------|
