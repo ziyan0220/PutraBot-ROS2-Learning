@@ -387,3 +387,14 @@ volatile durability policy.
 Overall, this activity improved my understanding of
 publishers, subscribers, timers, callback functions
 and QoS in ROS 2.
+
+## 11. Additional Exploration – Pygame
+
+Out of curiosity, I experimented with Pygame to create
+simple robot facial expressions with AI assistance.
+This was my first exposure to Pygame, and I have yet
+to explore its drawing and animation principles in depth.
+
+<img width="1446" height="1361" alt="image" src="https://github.com/user-attachments/assets/5b71c015-84e0-40da-8e7f-7e5d1959cbfc" />
+
+**Figure 7: Basic robot facial expressions using Pygame**
