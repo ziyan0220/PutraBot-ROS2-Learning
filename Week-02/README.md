@@ -362,6 +362,7 @@ communication with the publisher.
 However, if both the publisher and subscriber are configured
 with Transient Local durability, a late-joining subscriber
 can receive historical messages retained by the publisher.
+如果用比较容易理解的方式，讲人话就是只要把Qos 设置成volatile， 那么就像一场没有得回放的直播， 八点开始的直播，八点十五才进去就只能看到进去之后的内容，没办法看到之前的内容。 如果想看之前的内容，需要双方正确配置 Transient Local（aka 可以回放的直播）。
 
 ## 9. Problems Encountered and Solutions
 
